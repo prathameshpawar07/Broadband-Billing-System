@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.3. Database Table Structure</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        h1, h3 {
+            color: #333333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: #ffffff;
+        }
+        th, td {
+            border: 1px solid #000000;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>3.3. Database Table Structure</h1>
+    <p>The NVDIA Broadband Billing System relies on a relational database architecture. Below is the detailed structure of all independent tables present in the project, outlining the column names, data types, and constraints derived from the Spring Boot backend JPA entities.</p>
+
+    <h3>1. <code>admin_signin</code></h3>
+    <p>Stores administrative login credentials.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>username</code></td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+        <tr><td><code>password</code></td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+    </table>
+
+    <h3>2. <code>sign_in</code></h3>
+    <p>Stores registered user (customer) details and login information.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>username</code></td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+        <tr><td><code>mobilenumber</code></td><td>BIGINT</td><td>NOT NULL</td></tr>
+        <tr><td><code>city</code></td><td>VARCHAR(50)</td><td>NULL</td></tr>
+        <tr><td><code>address</code></td><td>VARCHAR(200)</td><td>NULL</td></tr>
+        <tr><td><code>email</code></td><td>VARCHAR(100)</td><td>NULL</td></tr>
+        <tr><td><code>status</code></td><td>VARCHAR(20)</td><td>DEFAULT 'Active'</td></tr>
+        <tr><td><code>otp</code></td><td>VARCHAR(10)</td><td>NULL</td></tr>
+        <tr><td><code>created_at</code></td><td>DATETIME</td><td>DEFAULT CURRENT_TIMESTAMP, updatable=false</td></tr>
+    </table>
+
+    <h3>3. <code>broadband_plans</code></h3>
+    <p>Stores the details of available broadband subscription packages.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>name</code></td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+        <tr><td><code>speed</code></td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+        <tr><td><code>data_limit</code></td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+        <tr><td><code>price</code></td><td>DOUBLE</td><td>NOT NULL</td></tr>
+        <tr><td><code>validity</code></td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+        <tr><td><code>is_recommended</code></td><td>BOOLEAN</td><td>NULL</td></tr>
+        <tr><td><code>is_popular</code></td><td>BOOLEAN</td><td>NULL</td></tr>
+        <tr><td><code>type</code></td><td>VARCHAR(50)</td><td>NULL</td></tr>
+    </table>
+
+    <h3>4. <code>bill</code></h3>
+    <p>Stores the generated billing cycles and amounts for customers.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>user_mobile</code></td><td>VARCHAR(15)</td><td>NOT NULL</td></tr>
+        <tr><td><code>bill_date</code></td><td>DATE</td><td>NOT NULL</td></tr>
+        <tr><td><code>due_date</code></td><td>DATE</td><td>NOT NULL</td></tr>
+        <tr><td><code>amount</code></td><td>DOUBLE</td><td>NOT NULL</td></tr>
+        <tr><td><code>status</code></td><td>VARCHAR(20)</td><td>DEFAULT 'UNPAID'</td></tr>
+        <tr><td><code>plan_name</code></td><td>VARCHAR(100)</td><td>NULL</td></tr>
+    </table>
+
+    <h3>5. <code>payment_transaction</code></h3>
+    <p>Records all financial transactions processed by users against their bills.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>bill_id</code></td><td>BIGINT</td><td>FOREIGN KEY (References <code>bill</code>), NOT NULL</td></tr>
+        <tr><td><code>user_mobile</code></td><td>VARCHAR(15)</td><td>NOT NULL</td></tr>
+        <tr><td><code>amount</code></td><td>DOUBLE</td><td>NOT NULL</td></tr>
+        <tr><td><code>transaction_id</code></td><td>VARCHAR(100)</td><td>UNIQUE, NOT NULL</td></tr>
+        <tr><td><code>payment_method</code></td><td>VARCHAR(50)</td><td>NULL</td></tr>
+        <tr><td><code>payment_status</code></td><td>VARCHAR(20)</td><td>DEFAULT 'SUCCESS'</td></tr>
+        <tr><td><code>transaction_date</code></td><td>DATETIME</td><td>DEFAULT CURRENT_TIMESTAMP, updatable=false</td></tr>
+    </table>
+
+    <h3>6. <code>data_usage</code></h3>
+    <p>Tracks customer data consumption analytics over specific timeframes.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>user_mobile</code></td><td>VARCHAR(15)</td><td>NOT NULL</td></tr>
+        <tr><td><code>usage_date</code></td><td>DATE</td><td>NOT NULL</td></tr>
+        <tr><td><code>data_consumed_gb</code></td><td>DOUBLE</td><td>NOT NULL</td></tr>
+        <tr><td><code>total_limit_gb</code></td><td>DOUBLE</td><td>NOT NULL</td></tr>
+    </table>
+
+    <h3>7. <code>service_request</code></h3>
+    <p>Manages customer helpdesk support tickets and technician visits.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>user_mobile</code></td><td>VARCHAR(15)</td><td>NOT NULL</td></tr>
+        <tr><td><code>issue_type</code></td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+        <tr><td><code>description</code></td><td>VARCHAR(500)</td><td>NOT NULL</td></tr>
+        <tr><td><code>status</code></td><td>VARCHAR(20)</td><td>DEFAULT 'OPEN', NOT NULL</td></tr>
+        <tr><td><code>attachment_path</code></td><td>VARCHAR(255)</td><td>NULL</td></tr>
+        <tr><td><code>technician_visit</code></td><td>DATETIME</td><td>NULL</td></tr>
+        <tr><td><code>created_at</code></td><td>DATETIME</td><td>DEFAULT CURRENT_TIMESTAMP, updatable=false</td></tr>
+    </table>
+
+    <h3>8. <code>announcement</code></h3>
+    <p>Stores system-wide or targeted notifications published by administrators.</p>
+    <table>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td><code>id</code></td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td><code>title</code></td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+        <tr><td><code>content</code></td><td>VARCHAR(500)</td><td>NOT NULL</td></tr>
+        <tr><td><code>created_at</code></td><td>DATETIME</td><td>DEFAULT CURRENT_TIMESTAMP, updatable=false</td></tr>
+    </table>
+
+</body>
+</html>

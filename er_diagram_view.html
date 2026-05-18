@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Diagram - NVDIA Broadband</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .mermaid {
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ffffff',
+                primaryTextColor: '#000000',
+                primaryBorderColor: '#000000',
+                lineColor: '#000000',
+                secondaryColor: '#ffffff',
+                tertiaryColor: '#ffffff',
+                fontSize: '20px',
+                fontFamily: 'Arial, sans-serif'
+            },
+            flowchart: {
+                curve: 'linear'
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <h2>Project ER Diagram</h2>
+    <p>Right-click the diagram below and select "Copy Image" or "Save Image As..." to add it to your documentation.</p>
+
+    <div class="mermaid">
+        flowchart LR
+            %% Styling for Chen's notation - darker and larger
+            classDef entity fill:#ffffff,stroke:#000000,stroke-width:3px,color:#000000,font-weight:900,font-size:20px;
+            classDef attribute fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000,font-size:18px,font-weight:bold;
+            classDef primaryKey fill:#ffffff,stroke:#000000,stroke-width:2px,stroke-dasharray: 5 5,color:#000000,font-size:18px,font-weight:bold;
+            classDef relationship fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000,font-style:italic,font-size:18px,font-weight:bold;
+
+            %% Entities (Rectangles)
+            ADMIN[ADMIN]:::entity
+            PLANS[BROADBAND_PLANS]:::entity
+            SIGN_IN[SIGN_IN]:::entity
+            BILL[BILL]:::entity
+            PAYMENT[PAYMENT_TRANSACTION]:::entity
+            SERVICE[SERVICE_REQUEST]:::entity
+            USAGE[DATA_USAGE]:::entity
+
+            %% Main Horizontal Flow
+            ADMIN ---|1| manages{manages}:::relationship ---|M| PLANS
+            PLANS ---|1| has{has}:::relationship ---|M| SIGN_IN
+            SIGN_IN ---|1| generates{generates}:::relationship ---|M| BILL
+            BILL ---|1| settles{settles}:::relationship ---|M| PAYMENT
+
+            %% Branches
+            SIGN_IN ---|1| raises{raises}:::relationship ---|M| SERVICE
+            SIGN_IN ---|1| tracks{tracks}:::relationship ---|M| USAGE
+
+            %% ADMIN Attributes
+            ADMIN --- A_user([username]):::attribute
+            ADMIN --- A_pass([password]):::attribute
+            ADMIN --- A_city([city]):::attribute
+
+            %% PLANS Attributes
+            PLANS --- P_id([planID]):::primaryKey
+            PLANS --- P_type([planType]):::attribute
+            PLANS --- P_price([planPrice]):::attribute
+            PLANS --- P_dur([validity]):::attribute
+            PLANS --- P_speed([speed]):::attribute
+
+            %% SIGN_IN Attributes
+            SIGN_IN --- S_mob([mobilenumber]):::primaryKey
+            SIGN_IN --- S_user([username]):::attribute
+            SIGN_IN --- S_city([city]):::attribute
+            SIGN_IN --- S_email([email]):::attribute
+            SIGN_IN --- S_status([status]):::attribute
+
+            %% BILL Attributes
+            BILL --- B_id([billID]):::primaryKey
+            BILL --- B_amt([billAmount]):::attribute
+            BILL --- B_due([dueDate]):::attribute
+            BILL --- B_stat([status]):::attribute
+            BILL --- B_date([date]):::attribute
+
+            %% PAYMENT Attributes
+            PAYMENT --- PT_id([transactionID]):::primaryKey
+            PAYMENT --- PT_amt([amount]):::attribute
+            PAYMENT --- PT_meth([paymentMethod]):::attribute
+
+            %% SERVICE Attributes
+            SERVICE --- SR_id([requestID]):::primaryKey
+            SERVICE --- SR_type([issueType]):::attribute
+            SERVICE --- SR_stat([status]):::attribute
+            SERVICE --- SR_tech([technicianVisit]):::attribute
+
+            %% USAGE Attributes
+            USAGE --- U_id([usageID]):::primaryKey
+            USAGE --- U_date([usageDate]):::attribute
+            USAGE --- U_cons([consumedGB]):::attribute
+            USAGE --- U_lim([limitGB]):::attribute
+    </div>
+
+</body>
+</html>

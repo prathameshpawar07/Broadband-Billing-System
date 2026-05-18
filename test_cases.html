@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.4. Test Cases</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 1200px;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #333333;
+        }
+        h1 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 50px;
+            background-color: #ffffff;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #000000;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>5.4. Test Cases</h1>
+    <p>The following tables outline the formal test cases executed to validate the core modules of the NVDIA Broadband Billing System, organized into distinct functional blocks.</p>
+
+    <!-- Block 1 -->
+    <h3>Table 5.4.1: Authentication & User Management Test Cases</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%;">TC ID</th>
+                <th style="width: 20%;">Test Description</th>
+                <th style="width: 25%;">Test Steps</th>
+                <th style="width: 25%;">Expected Result</th>
+                <th style="width: 12%;">Actual Result</th>
+                <th style="width: 10%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>TC_AUTH_01</td>
+                <td>Verify Customer Login with valid credentials</td>
+                <td>1. Navigate to Login.<br>2. Enter valid Mobile & Password.<br>3. Click Login.</td>
+                <td>Authenticates user and redirects to Customer Dashboard.</td>
+                <td>Redirected to Dashboard.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_AUTH_02</td>
+                <td>Verify Admin Login with invalid credentials</td>
+                <td>1. Navigate to Admin Login.<br>2. Enter wrong Username/Password.<br>3. Click Login.</td>
+                <td>Denies access and displays "Invalid Credentials" error.</td>
+                <td>Error displayed. Access denied.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_AUTH_03</td>
+                <td>Verify Customer Registration</td>
+                <td>1. Go to Sign Up.<br>2. Enter valid profile details.<br>3. Submit.</td>
+                <td>Saves user to DB and redirects to Login screen.</td>
+                <td>User registered successfully.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_AUTH_04</td>
+                <td>Verify Logout functionality</td>
+                <td>1. Login to Dashboard.<br>2. Click Logout button.</td>
+                <td>Ends session and redirects to Homepage.</td>
+                <td>Redirected to Homepage.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_AUTH_05</td>
+                <td>Verify session persistence on reload</td>
+                <td>1. Login to Dashboard.<br>2. Refresh the browser page.</td>
+                <td>Dashboard remains accessible without requiring re-login.</td>
+                <td>Session maintained.</td>
+                <td class="pass">Pass</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Block 2 -->
+    <h3>Table 5.4.2: Billing & Plan Management Test Cases</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%;">TC ID</th>
+                <th style="width: 20%;">Test Description</th>
+                <th style="width: 25%;">Test Steps</th>
+                <th style="width: 25%;">Expected Result</th>
+                <th style="width: 12%;">Actual Result</th>
+                <th style="width: 10%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>TC_BILL_01</td>
+                <td>Verify Admin can generate customer bill</td>
+                <td>1. Admin Dashboard > Billing.<br>2. Select User, amount, dates.<br>3. Submit.</td>
+                <td>New bill is created as "UNPAID".</td>
+                <td>Bill generated successfully.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_BILL_02</td>
+                <td>Verify successful payment processing</td>
+                <td>1. Customer Dashboard > Bills.<br>2. Click "Pay Now".<br>3. Enter mock payment.</td>
+                <td>Transaction recorded, status updates to "PAID".</td>
+                <td>Status updated to PAID.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_BILL_03</td>
+                <td>Verify PDF Invoice Download</td>
+                <td>1. Go to Paid Bills.<br>2. Click "Download PDF".</td>
+                <td>Browser downloads a well-formatted PDF invoice.</td>
+                <td>PDF downloaded correctly.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_PLAN_01</td>
+                <td>Verify Admin can add a new Plan</td>
+                <td>1. Admin Dashboard > Plans.<br>2. Fill plan details.<br>3. Save.</td>
+                <td>Plan saved to database and is visible on frontend.</td>
+                <td>New plan added and visible.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_PLAN_02</td>
+                <td>Verify Customer can view active plan</td>
+                <td>1. Login as Customer.<br>2. Check Dashboard/My Plan.</td>
+                <td>Currently subscribed plan details are accurately displayed.</td>
+                <td>Accurate details displayed.</td>
+                <td class="pass">Pass</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Block 3 -->
+    <h3>Table 5.4.3: HelpDesk & System Analytics Test Cases</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%;">TC ID</th>
+                <th style="width: 20%;">Test Description</th>
+                <th style="width: 25%;">Test Steps</th>
+                <th style="width: 25%;">Expected Result</th>
+                <th style="width: 12%;">Actual Result</th>
+                <th style="width: 10%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>TC_HD_01</td>
+                <td>Verify Customer can raise a Support Ticket</td>
+                <td>1. HelpDesk Module.<br>2. Enter issue description.<br>3. Submit.</td>
+                <td>Ticket created with status "OPEN".</td>
+                <td>Ticket created successfully.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_HD_02</td>
+                <td>Verify Admin can resolve Support Ticket</td>
+                <td>1. Admin > Service Requests.<br>2. Select OPEN ticket.<br>3. Mark RESOLVED.</td>
+                <td>Ticket status updates to "RESOLVED" in DB and UI.</td>
+                <td>Status updated to RESOLVED.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_DATA_01</td>
+                <td>Verify Data Usage metrics load</td>
+                <td>1. Customer Dashboard > Usage.<br>2. Check metrics.</td>
+                <td>Total Limit and Consumed Data fetch correctly from DB.</td>
+                <td>Accurate data displayed.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_ANN_01</td>
+                <td>Verify Admin can publish an Announcement</td>
+                <td>1. Admin Dashboard > Publish.<br>2. Enter message.<br>3. Submit.</td>
+                <td>Announcement is saved with the current timestamp.</td>
+                <td>Announcement published.</td>
+                <td class="pass">Pass</td>
+            </tr>
+            <tr>
+                <td>TC_ANN_02</td>
+                <td>Verify Customer views Announcements</td>
+                <td>1. Customer Dashboard.<br>2. Check notification feed.</td>
+                <td>Recent announcements are visible at the top of the feed.</td>
+                <td>Announcements load properly.</td>
+                <td class="pass">Pass</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

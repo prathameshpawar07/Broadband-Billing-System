@@ -1,0 +1,33 @@
+%%{init: {"flowchart": {"curve": "stepBefore"}}}%%
+flowchart LR
+    classDef default fill:#FFFFFF,stroke:#000000,stroke-width:2px,color:#000000;
+    classDef rootNode fill:#FFFFFF,stroke:#000000,stroke-width:4px,color:#000000,font-weight:bold;
+
+    SYS[NVDIA Broadband Billing System]:::rootNode
+
+    SYS --> AUTH[Authentication Module]
+    SYS --> USER[User Module]
+    SYS --> ADMIN[Admin Module]
+    SYS --> BACKEND[Core Backend Services]
+
+    AUTH --> A1[User Login]
+    AUTH --> A2[Admin Login]
+    AUTH --> A3[Role-Based Access Control]
+
+    USER --> U1[User Dashboard]
+    USER --> U2[Plan Management]
+    USER --> U3[Billing & Payments]
+    USER --> U4[Data Usage Analytics]
+    USER --> U5[HelpDesk]
+
+    ADMIN --> AD1[Admin Dashboard]
+    ADMIN --> AD2[Customer Management]
+    ADMIN --> AD3[Billing Management]
+    ADMIN --> AD4[Service Request Management]
+    ADMIN --> AD5[Announcements]
+
+    BACKEND --> B1[Auth Controller]
+    BACKEND --> B2[Broadband Controller]
+    BACKEND --> B3[Data Usage Controller]
+    BACKEND --> B4[Service Request Controller]
+    BACKEND --> B5[Announcement Controller]

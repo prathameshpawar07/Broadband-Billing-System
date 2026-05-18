@@ -1,0 +1,22 @@
+%%{init: {"flowchart": {"curve": "stepBefore"}}}%%
+flowchart TD
+    classDef node fill:#FFFFFF,stroke:#000000,stroke-width:2px,color:#000000,font-weight:bold;
+    classDef artifact fill:#FFFFFF,stroke:#000000,stroke-width:1px,color:#000000;
+
+    subgraph Client ["<<Device>>\nClient Machine"]
+        ReactSPA["<<Artifact>>\nReact Frontend SPA\n(Execution Env: Web Browser)"]
+    end
+
+    subgraph Server ["<<Server>>\nApplication Node"]
+        API["<<Artifact>>\nSpring Boot Backend API\n(Execution Env: Embedded Tomcat)"]
+    end
+
+    subgraph Database ["<<Database Server>>\nDatabase Node"]
+        Schema[("<<Database>>\nbroadbandbillingsys\n(Execution Env: MySQL)")]
+    end
+
+    Client -- "HTTP/REST\n(Port 8080)" --> Server
+    Server -- "JDBC/TCP\n(Port 3306)" --> Database
+
+    class Client,Server,Database node;
+    class ReactSPA,API artifact;
